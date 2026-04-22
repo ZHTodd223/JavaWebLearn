@@ -1,0 +1,19 @@
+package org.example.service;
+
+import org.example.pojo.jobOption;
+
+import java.util.List;
+import java.util.Map;
+
+
+public interface ReportService {
+    /**
+     * 生成员工职位
+     */
+    jobOption getEmoJobData();
+
+    /**
+     * 统计员工性别人数
+     */
+    List<Map<String, Object>> getEmpGenderData();
+}

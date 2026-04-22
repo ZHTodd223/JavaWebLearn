@@ -1,0 +1,54 @@
+package org.example.service.iml;
+
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import lombok.extern.slf4j.Slf4j;
+import org.example.mapper.ClazzMapper;
+import org.example.pojo.Clazz;
+import org.example.pojo.ClazzQueryParam;
+import org.example.pojo.PageResult;
+import org.example.service.ClazzService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Slf4j
+@Service
+public class ClazzServiceImpl implements ClazzService {
+
+
+    @Autowired
+    private ClazzMapper clazzMapper;
+    /**
+     * 分页查询班级数据
+     * @param clazzQueryParam 查询参数
+     * @return 分页查询结果
+     */
+    @Override
+    public PageResult<Clazz> list(ClazzQueryParam clazzQueryParam) {
+        //1.设置分页参数
+        PageHelper.startPage(clazzQueryParam.getPage(),clazzQueryParam.getPageSize());
+        //2.查询班级数据
+        List<Clazz> clazzList = clazzMapper.list(clazzQueryParam);
+        //3.封装成分页结果数据
+        PageInfo<Clazz> p = new PageInfo<>(clazzList);
+        return new PageResult<Clazz>(p.getTotal(),p.getList());
+
+    }
+
+    /**
+     * 添加班级
+     * @param clazz 添加的班级数据
+     */
+    @Override
+    public void add(Clazz clazz) {
+        //1.添加时间
+        clazz.setCreateTime(LocalDateTime.now());
+        clazz.setUpdateTime(LocalDateTime.now());
+        log.info("完整的添加班级，参数：{}", clazz);
+        //2.调用mapper
+        clazzMapper.add(clazz);
+    }
+}
