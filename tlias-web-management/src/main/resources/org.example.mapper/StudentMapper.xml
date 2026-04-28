@@ -13,6 +13,12 @@
         #{createTime}, #{updateTime}
         )
     </insert>
+    <delete id="delete">
+            delete from student where id in
+            <foreach item="id" collection="id" separator="," open="(" close=")">
+                #{id}
+            </foreach>
+    </delete>
 
     <!-- 学生条件查询（使用PageHelper分页） -->
     <select id="list" resultType="org.example.pojo.Student">
@@ -31,6 +37,15 @@
             </if>
         </where>
         ORDER BY student.id DESC
+    </select>
+
+<!--    查询每个班级学生数量-->
+    <select id="getStudentCountData" resultType="java.util.Map">
+        SELECT c.name AS clazzName, COUNT(s.id) AS studentCount
+        FROM clazz c
+        LEFT JOIN student s ON c.id = s.clazz_id
+        GROUP BY c.id, c.name
+        ORDER BY c.id
     </select>
 
 </mapper>

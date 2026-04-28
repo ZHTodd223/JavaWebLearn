@@ -1,6 +1,7 @@
 package org.example.controller;
 
 import lombok.extern.slf4j.Slf4j;
+import org.example.pojo.ClazzStudentCount;
 import org.example.pojo.Result;
 import org.example.pojo.jobOption;
 import org.example.service.ReportService;
@@ -38,5 +39,15 @@ public class ReportController {
         log.info("统计员工性别");
         List<Map<String,Object>> genderList = reportService.getEmpGenderData();
         return Result.success(genderList);
+    }
+
+    /**
+     * 统计每一个班级学生数量
+     */
+    @GetMapping("/studentCountData")
+    public Result studentCountData(){
+        log.info("统计学生数量");
+        ClazzStudentCount studentCountList = reportService.getStudentCountData();
+        return Result.success(studentCountList);
     }
 }

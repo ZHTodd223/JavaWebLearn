@@ -2,10 +2,13 @@ package org.example.mapper;
 
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 import org.example.pojo.Student;
 import org.example.pojo.StudentQuerParam;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface StudentMapper {
@@ -21,4 +24,29 @@ public interface StudentMapper {
      * @param student 学生信息
      */
     void add(Student student);
+
+    /**
+     * 根据id查询学生信息
+     * @param id 学生id
+     * @return 学生信息
+     */
+    @Select("select * from student where id = #{id}")
+    Student getInfoByid(Integer id);
+
+    /**
+     * 删除学生信息
+     */
+    void delete(List<Integer> id);
+
+    /**
+     * 扣分
+     */
+    @Update("update student set violation_score = violation_score + #{score}, violation_count=violation_count+1 where id = #{id}")
+    void violation(Integer id, Integer score);
+
+    /**
+     * 查询每个班级学生数量
+     */
+
+    List<Map<String, Object>> getStudentCountData();
 }

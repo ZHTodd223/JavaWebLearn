@@ -1,6 +1,8 @@
 package org.example.service.iml;
 
 import org.example.mapper.EmpMapper;
+import org.example.mapper.StudentMapper;
+import org.example.pojo.ClazzStudentCount;
 import org.example.pojo.jobOption;
 import org.example.service.ReportService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +16,9 @@ public class ReportServiceImpl implements ReportService {
 
     @Autowired
     private EmpMapper empMapper;
+    @Autowired
+    private StudentMapper StudentMapper;
+
     @Override
     public jobOption getEmoJobData() {
         //1.调用mapper接口，获取统计数据
@@ -27,5 +32,16 @@ public class ReportServiceImpl implements ReportService {
     @Override
     public List<Map<String, Object>> getEmpGenderData() {
         return empMapper.countEmpGenderData();
+    }
+
+    @Override
+    public ClazzStudentCount getStudentCountData() {
+        List<Map<String, Object>> list = StudentMapper.getStudentCountData();
+        List<String> clazzList = list.stream().map(dataMap -> (String) dataMap.get("clazzName")).toList();
+        List<Integer> dataList = list.stream().map(dataMap -> {
+            Object count = dataMap.get("studentCount");
+            return count != null ? ((Number) count).intValue() : 0;
+        }).toList();
+        return new ClazzStudentCount(clazzList, dataList);
     }
 }

@@ -1,5 +1,6 @@
 package org.example.service;
 
+import org.example.pojo.ClazzStudentCount;
 import org.example.pojo.jobOption;
 
 import java.util.List;
@@ -16,4 +17,9 @@ public interface ReportService {
      * 统计员工性别人数
      */
     List<Map<String, Object>> getEmpGenderData();
+
+    /**
+     * 统计每一个班级学生数量
+     */
+    ClazzStudentCount getStudentCountData();
 }

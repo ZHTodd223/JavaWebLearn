@@ -4,15 +4,16 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.example.mapper.StudentMapper;
-import org.example.pojo.Emp;
 import org.example.pojo.PageResult;
 import org.example.pojo.Student;
 import org.example.pojo.StudentQuerParam;
 import org.example.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -38,5 +39,29 @@ public class StudentServiceImpl implements StudentService {
         student.setCreateTime(LocalDateTime.now());
         student.setUpdateTime(LocalDateTime.now());
         studentMapper.add(student);
+    }
+
+    @Override
+    public Student getInfoByid(Integer id) {
+        return studentMapper.getInfoByid(id);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    @Override
+    public void update(Student student) {
+        //1.先删除
+        studentMapper.delete(Collections.singletonList(student.getId()));
+        //2.再添加
+        studentMapper.add(student);
+    }
+
+    @Override
+    public void delete(List<Integer> id) {
+        studentMapper.delete(id);
+    }
+
+    @Override
+    public void violation(Integer id, Integer score) {
+        studentMapper.violation(id, score);
     }
 }
