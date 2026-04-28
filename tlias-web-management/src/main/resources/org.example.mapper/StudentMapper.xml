@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.mapper.StudentMapper">
+<!--    新增学生数据-->
+    <insert id="add">
+        insert into student(
+        name,no,gender,phone,id_card,is_college,address,degree,graduation_date,clazz_id,
+        create_time, update_time
+        )
+        values(
+        #{name},#{no},#{gender},#{phone},#{idCard},#{isCollege},#{address},#{degree},#{graduationDate},#{clazzId},
+        #{createTime}, #{updateTime}
+        )
+    </insert>
+
+    <!-- 学生条件查询（使用PageHelper分页） -->
+    <select id="list" resultType="org.example.pojo.Student">
+        SELECT student.*, clazz.name AS clazzName
+        FROM student
+        LEFT JOIN clazz ON student.clazz_id = clazz.id
+        <where>
+            <if test="name != null and name != ''">
+                AND student.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="degree != null">
+                AND student.degree = #{degree}
+            </if>
+            <if test="clazzId != null">
+                AND student.clazz_id = #{clazzId}
+            </if>
+        </where>
+        ORDER BY student.id DESC
+    </select>
+
+</mapper>

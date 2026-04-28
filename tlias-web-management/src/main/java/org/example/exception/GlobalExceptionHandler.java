@@ -4,6 +4,7 @@ package org.example.exception;
 import lombok.extern.slf4j.Slf4j;
 import org.example.pojo.Result;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -29,5 +30,14 @@ public class GlobalExceptionHandler {
             return Result.error("【" + duplicateValue + "】已存在");
         }
         return Result.error("数据已存在");
+    }
+
+    /*
+    删除班级的全局异常处理器
+     */
+    @ExceptionHandler(DeletionNotAllowedException.class)
+    public Result handleDeletionNotAllowedException(DeletionNotAllowedException  e) {
+        log.error(e.getMessage());
+        return Result.error(e.getMessage());
     }
 }

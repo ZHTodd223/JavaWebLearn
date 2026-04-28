@@ -3,6 +3,7 @@ package org.example.service.iml;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import lombok.extern.slf4j.Slf4j;
+import org.example.exception.DeletionNotAllowedException;
 import org.example.mapper.ClazzMapper;
 import org.example.pojo.Clazz;
 import org.example.pojo.ClazzQueryParam;
@@ -50,5 +51,51 @@ public class ClazzServiceImpl implements ClazzService {
         log.info("完整的添加班级，参数：{}", clazz);
         //2.调用mapper
         clazzMapper.add(clazz);
+    }
+
+    /**
+     * 查询班级数据
+     * @param id 查询的班级id
+     * @return 查询的班级数据
+     */
+    @Override
+    public Clazz getInfo(Integer id) {
+       return clazzMapper.getInfo(id);
+
+    }
+
+    /**
+     * 修改班级数据
+     * @param clazz 修改的班级数据
+     */
+    @Override
+    public void update(Clazz clazz) {
+        //1.更新时间
+        clazz.setUpdateTime(LocalDateTime.now());
+        log.info("修改班级数据，参数：{}", clazz);
+        clazzMapper.update(clazz);
+    }
+
+    /**
+     * 删除班级数据
+     * @param id 删除的班级id
+     */
+    @Override
+    public void delete(Integer id) {
+        //1.检查改班级下面是否存在学生，存在就抛出异常
+        log.info("删除班级数据，参数：{}", id);
+        if (clazzMapper.getStudentCount(id) > 0){
+            throw new DeletionNotAllowedException("该班级下有学生，不能删除");
+        }
+        //2.不存在就调用mapper
+        clazzMapper.delete(id);
+    }
+
+    /*
+    查询所有班级数据
+     */
+    @Override
+    public List<Clazz> listAll() {
+        return clazzMapper.listAll();
     }
 }

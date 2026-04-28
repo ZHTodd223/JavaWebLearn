@@ -25,6 +25,34 @@
         )
     </insert>
 
+<!--    修改班级数据-->
+    <update id="update">
+        UPDATE clazz
+        <set>
+            <if test="name != null and name != ''">
+                name = #{name},
+            </if>
+            <if test="room != null and room != ''">
+                room = #{room},
+            </if>
+            <if test="beginDate != null">
+                begin_date = #{beginDate},
+            </if>
+            <if test="endDate != null">
+                end_date = #{endDate},
+            </if>
+            <if test="masterId != null">
+                master_id = #{masterId},
+            </if>
+            <if test="subject != null">
+                subject = #{subject},
+            </if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!--    条件查询班级数据-->
     <select id="list">
         select
         c.*,
@@ -46,5 +74,24 @@
         </where>
         order by c.create_time desc
     </select>
+
+<!--    查询所有班级数据-->
+    <select id="listAll" resultType="org.example.pojo.Clazz">
+        select
+        c.id,
+        c.name,
+        c.room,
+        c.begin_date as beginDate,
+        c.end_date as endDate,
+        c.master_id as masterId,
+        c.subject,
+        c.create_time as createTime,
+        c.update_time as updateTime,
+        c.master_id as masterId,
+        e.name as masterName
+        from clazz c
+        left join emp e on c.master_id = e.id
+    </select>
+
 
 </mapper>
