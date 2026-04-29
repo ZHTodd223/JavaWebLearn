@@ -1,5 +1,7 @@
 package org.example.service.iml;
 
+import lombok.extern.slf4j.Slf4j;
+import org.example.exception.DeletionNotAllowedException;
 import org.example.mapper.Deptmapper;
 import org.example.pojo.Dept;
 import org.example.service.Deptservice;
@@ -11,6 +13,7 @@ import java.util.List;
 
 
 @Service
+@Slf4j
 public class DeptServiceImpl implements Deptservice {
 
     @Autowired
@@ -23,7 +26,14 @@ public class DeptServiceImpl implements Deptservice {
 
     @Override
     public void deletByid(Integer id) {
+        log.info("删除部门数据，参数：{}", id);
+        int empCount = deptmapper.countEmpByDeptId(id);
+        if (empCount > 0) {
+            log.warn("删除失败：部门ID {} 下有 {} 名员工", id, empCount);
+            throw new DeletionNotAllowedException("对不起，当前部门下有员工，不能直接删除！");
+        }
         deptmapper.deletByid(id);
+        log.info("部门删除成功：{}", id);
     }
 
     @Override
@@ -47,3 +57,4 @@ public class DeptServiceImpl implements Deptservice {
         deptmapper.update(dept);
     }
 }
+

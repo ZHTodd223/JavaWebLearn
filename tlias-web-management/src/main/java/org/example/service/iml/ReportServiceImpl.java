@@ -3,6 +3,7 @@ package org.example.service.iml;
 import org.example.mapper.EmpMapper;
 import org.example.mapper.StudentMapper;
 import org.example.pojo.ClazzStudentCount;
+import org.example.pojo.StudentDgreeQueryParam;
 import org.example.pojo.jobOption;
 import org.example.service.ReportService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,5 +44,16 @@ public class ReportServiceImpl implements ReportService {
             return count != null ? ((Number) count).intValue() : 0;
         }).toList();
         return new ClazzStudentCount(clazzList, dataList);
+    }
+
+    @Override
+    public List<StudentDgreeQueryParam> getStudentDegreeData() {
+        List<Map<String, Object>> list = StudentMapper.countStudentDegreeData();
+        return list.stream().map(dataMap -> {
+            String name = (String) dataMap.get("name");
+            Object valueObj = dataMap.get("value");
+            Integer value = valueObj != null ? ((Number) valueObj).intValue() : 0;
+            return new StudentDgreeQueryParam(name, value);
+        }).toList();
     }
 }

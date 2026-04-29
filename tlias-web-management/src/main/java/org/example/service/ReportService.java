@@ -1,6 +1,7 @@
 package org.example.service;
 
 import org.example.pojo.ClazzStudentCount;
+import org.example.pojo.StudentDgreeQueryParam;
 import org.example.pojo.jobOption;
 
 import java.util.List;
@@ -22,4 +23,9 @@ public interface ReportService {
      * 统计每一个班级学生数量
      */
     ClazzStudentCount getStudentCountData();
+
+    /**
+     * 统计学员学历
+     */
+    List<StudentDgreeQueryParam> getStudentDegreeData();
 }

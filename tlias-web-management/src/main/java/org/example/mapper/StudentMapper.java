@@ -49,4 +49,14 @@ public interface StudentMapper {
      */
 
     List<Map<String, Object>> getStudentCountData();
+
+    /**
+     * 查询所有学生信息
+     */
+    Object listAll();
+
+    /*
+     * 统计学员学历信息
+     */
+    List<Map<String, Object>> countStudentDegreeData();
 }

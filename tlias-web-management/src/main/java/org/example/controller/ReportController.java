@@ -3,6 +3,7 @@ package org.example.controller;
 import lombok.extern.slf4j.Slf4j;
 import org.example.pojo.ClazzStudentCount;
 import org.example.pojo.Result;
+import org.example.pojo.StudentDgreeQueryParam;
 import org.example.pojo.jobOption;
 import org.example.service.ReportService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,5 +50,15 @@ public class ReportController {
         log.info("统计学生数量");
         ClazzStudentCount studentCountList = reportService.getStudentCountData();
         return Result.success(studentCountList);
+    }
+
+    /**
+     * 学员学历统计
+     */
+    @GetMapping("/studentDegreeData")
+    public Result studentDegreeData(){
+        log.info("统计学员学历");
+        List<StudentDgreeQueryParam> degreeList = reportService.getStudentDegreeData();
+        return Result.success(degreeList);
     }
 }

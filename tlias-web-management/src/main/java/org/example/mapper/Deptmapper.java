@@ -39,4 +39,11 @@ public interface Deptmapper {
      */
     @Update("update dept set name=#{name}, update_time=#{updateTime} where id=#{id}")
     void update(Dept dept);
+
+    /*
+    统计部门下的员工数量
+     */
+    @Select("select count(*) from emp where dept_id = #{deptId}")
+    int countEmpByDeptId(Integer deptId);
 }
+
