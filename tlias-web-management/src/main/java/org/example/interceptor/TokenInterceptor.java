@@ -12,26 +12,13 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 /**
  * 令牌校验拦截器
- * 注意：由于已经有 TokenFilter 进行 token 校验，此拦截器可以作为备用或用于其他业务逻辑
  */
-//@Component
+@Component
 @Slf4j
 public class TokenInterceptor implements HandlerInterceptor{
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        // 获取请求路径
-        String requestURI = request.getRequestURI();
-        
-        // 如果已经通过 Filter 设置了 CurrentHolder，这里可以直接使用
-        Integer currentId = CurrentHolder.getCurrentId();
-        if (currentId != null) {
-            log.info("当前用户ID: {}", currentId);
-            return true;
-        }
-
-        // 备用方案：如果没有通过 Filter 设置，则在这里解析 token
         String token = request.getHeader("token");
-        log.info("当前请求的令牌：{}", token);
 
         // 判断令牌是否存在或者是否为空
         if (token == null || token.isEmpty()) {

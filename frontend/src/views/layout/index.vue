@@ -1,4 +1,11 @@
-<script setup></script>
+<script setup>
+import { useRouter } from 'vue-router'
+const router = useRouter()
+const logout = () => {
+  sessionStorage.removeItem('token')
+  router.replace('/login')
+}
+</script>
 
 <template>
   <div class="common-layout">
@@ -11,7 +18,7 @@
             <el-icon><EditPen /></el-icon> 修改密码 &nbsp;&nbsp;&nbsp; |
             &nbsp;&nbsp;&nbsp;
           </a>
-          <a href="">
+          <a href="#" @click.prevent="logout">
             <el-icon><SwitchButton /></el-icon> 退出登录
           </a>
         </span>

@@ -1,8 +1,33 @@
 <script setup>
   import { ref } from 'vue'
-  
-  let loginForm = ref({username:'', password:''})
-  
+  import { useRouter } from 'vue-router'
+  import { ElMessage } from 'element-plus'
+  import request from '@/utils/request'
+
+  const router = useRouter()
+  const loginForm = ref({ username: '', password: '' })
+  const loading = ref(false)
+  const login = async () => {
+    if (!loginForm.value.username || !loginForm.value.password) {
+      ElMessage.warning('请输入用户名和密码')
+      return
+    }
+    loading.value = true
+    try {
+      const result = await request.post('/login', loginForm.value)
+      if (result.code === 1 && result.data?.token) {
+        sessionStorage.setItem('token', result.data.token)
+        await router.replace('/')
+      } else {
+        ElMessage.error(result.msg || '登录失败')
+      }
+    } catch {
+      ElMessage.error('登录请求失败，请检查服务是否启动')
+    } finally {
+      loading.value = false
+    }
+  }
+  const reset = () => { loginForm.value = { username: '', password: '' } }
 </script>
 
 <template>
@@ -19,8 +44,8 @@
         </el-form-item>
 
         <el-form-item>
-          <el-button class="button" type="primary" @click="">登 录</el-button>
-          <el-button class="button" type="info" @click="">重 置</el-button>
+          <el-button class="button" type="primary" :loading="loading" @click="login">登 录</el-button>
+          <el-button class="button" type="info" @click="reset">重 置</el-button>
         </el-form-item>
       </el-form>
     </div>
