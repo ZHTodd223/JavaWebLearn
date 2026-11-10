@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: tlias-web-management
+
+#配置数据库的连接信息
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/tlias}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+  servlet:
+    multipart:
+      # 上传文件最大限制
+      max-file-size: 10MB
+      # 请求最大限制
+      max-request-size: 100MB
+
+# 配置MyBatis
+mybatis:
+  mapper-locations: classpath*:org.example.mapper/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 将数据库中的下划线字段映射为驼峰命名的属性
+    map-underscore-to-camel-case: true
+
+#配置事务管理日志级别
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+#阿里云oss配置
+aliyun:
+    oss:
+      endpoint: ${OSS_ENDPOINT:}
+      bucketName: ${OSS_BUCKET_NAME:}
+      region: ${OSS_REGION:}
