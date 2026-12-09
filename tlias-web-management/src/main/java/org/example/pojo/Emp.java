@@ -1,8 +1,10 @@
 package org.example.pojo;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -13,6 +15,15 @@ import java.util.List;
 public class Emp {
     private Integer id; //ID,主键
     private String username; //用户名
+
+    /**
+     * 密码（BCrypt 哈希）。
+     * WRITE_ONLY：只允许反序列化（登录、新增员工接收前端传入的密码），
+     * 任何接口序列化返回时都不会输出该字段。
+     * ToString.Exclude：排除在 toString 之外，避免日志和操作日志打印出哈希。
+     */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @ToString.Exclude
     private String password; //密码
     private String name; //姓名
     private Integer gender; //性别, 1:男, 2:女

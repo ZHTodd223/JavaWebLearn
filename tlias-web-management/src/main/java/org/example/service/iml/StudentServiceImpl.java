@@ -4,6 +4,7 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.example.mapper.StudentMapper;
+import org.example.exception.StudentException;
 import org.example.pojo.PageResult;
 import org.example.pojo.Student;
 import org.example.pojo.StudentQuerParam;
@@ -13,7 +14,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -49,10 +49,13 @@ public class StudentServiceImpl implements StudentService {
     @Transactional(rollbackFor = Exception.class)
     @Override
     public void update(Student student) {
-        //1.先删除
-        studentMapper.delete(Collections.singletonList(student.getId()));
-        //2.再添加
-        studentMapper.add(student);
+        if (student.getId() == null || studentMapper.getInfoByid(student.getId()) == null) {
+            throw new StudentException("学员不存在");
+        }
+        student.setUpdateTime(LocalDateTime.now());
+        if (studentMapper.update(student) == 0 && studentMapper.getInfoByid(student.getId()) == null) {
+            throw new StudentException("学员不存在");
+        }
     }
 
     @Override

@@ -5,6 +5,7 @@ import org.example.pojo.PageResult;
 import org.example.pojo.Result;
 import org.example.pojo.Student;
 import org.example.pojo.StudentQuerParam;
+import org.example.service.EnrollmentQueryService;
 import org.example.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +19,8 @@ public class StudentController {
 
     @Autowired
     private StudentService studentService;
+    @Autowired
+    private EnrollmentQueryService enrollmentQueryService;
     /**
      * 分页查询学生信息
      */
@@ -46,6 +49,14 @@ public class StudentController {
         log.info("查询学生信息，参数：{}", id);
         Student student = studentService.getInfoByid(id);
         return Result.success(student);
+    }
+
+    /**
+     * 查询指定学员已报名的课程列表
+     */
+    @GetMapping("/{studentId}/courses")
+    public Result courses(@PathVariable Integer studentId){
+        return Result.success(enrollmentQueryService.listCoursesByStudent(studentId));
     }
 
     /**

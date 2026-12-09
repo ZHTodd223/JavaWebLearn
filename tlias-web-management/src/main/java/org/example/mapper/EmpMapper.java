@@ -24,8 +24,8 @@ public interface EmpMapper {
     添加员工信息
      */
     @Options(useGeneratedKeys = true, keyProperty = "id")// 设置主键回填
-    @Insert("INSERT INTO emp (username, name, gender, phone, job, salary, image, entry_date, dept_id, create_time, update_time) " +
-            "VALUES (#{username}, #{name}, #{gender}, #{phone}, #{job}, #{salary}, #{image}, #{entryDate}, #{deptId}, #{createTime}, #{updateTime})")
+    @Insert("INSERT INTO emp (username,password, name, gender, phone, job, salary, image, entry_date, dept_id, create_time, update_time) " +
+            "VALUES (#{username},#{password}, #{name}, #{gender}, #{phone}, #{job}, #{salary}, #{image}, #{entryDate}, #{deptId}, #{createTime}, #{updateTime})")
     void insert(Emp emp);
 
 
@@ -42,7 +42,7 @@ public interface EmpMapper {
     /*
     修改员工信息
      */
-    void updateById(Emp emp);
+    int updateById(Emp emp);
 
     /*
     统计员工职位人数
@@ -63,6 +63,6 @@ public interface EmpMapper {
     /*
     根据用户名查询员工信息
      */
-    @Select("SELECT id, username, name  FROM emp WHERE username = #{username} and password=#{password}")
-    Emp selectByUsernameAndPassword(Emp emp);
+    @Select("SELECT id, username, password,name  FROM emp WHERE username = #{username}")
+    Emp selectByUsername(Emp emp);
 }

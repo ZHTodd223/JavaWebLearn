@@ -2,6 +2,8 @@ package org.example.controller;
 
 import lombok.extern.slf4j.Slf4j;
 import org.example.pojo.ClazzStudentCount;
+import org.example.pojo.CourseCapacityVO;
+import org.example.pojo.CourseEnrollmentCountVO;
 import org.example.pojo.Result;
 import org.example.pojo.StudentDgreeQueryParam;
 import org.example.pojo.jobOption;
@@ -9,6 +11,7 @@ import org.example.service.ReportService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -60,5 +63,35 @@ public class ReportController {
         log.info("统计学员学历");
         List<StudentDgreeQueryParam> degreeList = reportService.getStudentDegreeData();
         return Result.success(degreeList);
+    }
+
+    /**
+     * 统计各课程报名人数
+     */
+    @GetMapping("/courseEnrollmentData")
+    public Result courseEnrollmentData(){
+        log.info("统计课程报名人数");
+        List<CourseEnrollmentCountVO> data = reportService.getCourseEnrollmentData();
+        return Result.success(data);
+    }
+
+    /**
+     * 统计课程容量利用率
+     */
+    @GetMapping("/courseCapacityData")
+    public Result courseCapacityData(){
+        log.info("统计课程容量利用率");
+        List<CourseCapacityVO> data = reportService.getCourseCapacityData();
+        return Result.success(data);
+    }
+
+    /**
+     * 热门课程排行榜
+     */
+    @GetMapping("/popularCourses")
+    public Result popularCourses(@RequestParam(required = false, defaultValue = "5") Integer limit){
+        log.info("查询热门课程排行榜，limit={}", limit);
+        List<CourseEnrollmentCountVO> data = reportService.getPopularCourses(limit);
+        return Result.success(data);
     }
 }

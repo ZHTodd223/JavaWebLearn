@@ -1,6 +1,8 @@
 package org.example.service;
 
 import org.example.pojo.ClazzStudentCount;
+import org.example.pojo.CourseCapacityVO;
+import org.example.pojo.CourseEnrollmentCountVO;
 import org.example.pojo.StudentDgreeQueryParam;
 import org.example.pojo.jobOption;
 
@@ -28,4 +30,19 @@ public interface ReportService {
      * 统计学员学历
      */
     List<StudentDgreeQueryParam> getStudentDegreeData();
+
+    /**
+     * 统计各课程报名人数
+     */
+    List<CourseEnrollmentCountVO> getCourseEnrollmentData();
+
+    /**
+     * 统计课程容量和利用率
+     */
+    List<CourseCapacityVO> getCourseCapacityData();
+
+    /**
+     * 热门课程排行榜
+     */
+    List<CourseEnrollmentCountVO> getPopularCourses(Integer limit);
 }

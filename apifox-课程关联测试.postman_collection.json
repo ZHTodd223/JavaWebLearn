@@ -1,0 +1,30 @@
+{
+  "info": {
+    "name": "Tlias - 登录与新增课程",
+    "description": "导入 Apifox 后，请按配套说明设置登录账号和测试场景。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. 登录",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"username\": \"请填写登录账号\",\n  \"password\": \"请填写登录密码\"\n}"},
+        "url": "http://localhost:8080/login"
+      }
+    },
+    {
+      "name": "2. 新增课程",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "token", "value": "{{token}}"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Apifox测试课程\",\n  \"description\": \"自动化关联测试\",\n  \"teacherId\": 1,\n  \"capacity\": 30\n}"},
+        "url": "http://localhost:8080/courses"
+      }
+    }
+  ]
+}

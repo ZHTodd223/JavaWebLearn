@@ -25,6 +25,8 @@ public interface StudentMapper {
      */
     void add(Student student);
 
+    int update(Student student);
+
     /**
      * 根据id查询学生信息
      * @param id 学生id

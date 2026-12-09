@@ -4,7 +4,7 @@
 **/target/
 **/node_modules/
 **/dist/
-**/log/
+/tlias-web-management/log/
 **/logs/
 *.log
 key.txt
@@ -16,4 +16,8 @@ application-local.yaml
 .npm-cache/
 node-compile-cache/
 .m2/
+.dev-temp/
+/nginx/runtime/
 api接口文档.md
+# 本地 AI 助手会话记录，含本机环境信息，不提交
+.workbuddy/

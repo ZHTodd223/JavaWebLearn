@@ -32,12 +32,12 @@
     <!--    更新员工信息-->
     <update id="updateById">
         update emp
+        <!-- 注意：这里刻意不更新 password。
+             普通员工信息修改接口不允许客户端传入密码覆盖库中已有的哈希，
+             密码只会由新增员工（加密后入库）时写入。 -->
         <set>
             <if test="username != null and username != ''">
                 username = #{username},
-            </if>
-            <if test="password != null and password != ''">
-                password = #{password},
             </if>
             <if test="name != null and name != ''">
                 name = #{name},
@@ -78,9 +78,10 @@
         </foreach>
     </delete>
 
-    <!-- 条件查询员工数据 -->
+    <!-- 条件查询员工数据（不查询 password，避免密码哈希随列表接口流出） -->
     <select id="list" resultType="org.example.pojo.Emp">
-        select e.*, d.name deptName
+        select e.id, e.username, e.name, e.gender, e.phone, e.job, e.salary, e.image,
+               e.entry_date, e.dept_id, e.create_time, e.update_time, d.name deptName
         from emp e
                  left join dept d on e.dept_id = d.id
         <where>
@@ -97,10 +98,11 @@
         order by e.update_time desc
     </select>
 
-    <!--    根据员工id查询员工信息-->
+    <!--    根据员工id查询员工信息（不查询 password，员工详情接口不应返回密码）-->
     <select id="getById" resultMap="empResultMap">
         select
-            e.*,
+            e.id, e.username, e.name, e.gender, e.phone, e.job, e.salary, e.image,
+            e.entry_date, e.dept_id, e.create_time, e.update_time,
             ee.id ee_id,
             ee.emp_id ee_empid,
             ee.begin ee_begin,
@@ -133,13 +135,12 @@
         from emp group by gender
     </select>
 
-    <!--    查询所有员工和部门信息-->
+    <!--    查询所有员工和部门信息（不查询 password）-->
     <select id="listAll" resultType="org.example.pojo.Emp">
         SELECT
         e.id,
         e.name,
         e.username,
-        e.password,
         e.gender,
         e.job,
         e.phone,

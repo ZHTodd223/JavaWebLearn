@@ -32,11 +32,11 @@ public class LoginController {
     @PostMapping("/login")
     public Result login(@RequestBody Emp emp) {
         log.info("登录请求，用户名：{}", emp.getUsername());
+        // 用户名不存在或密码错误时，Service 会直接抛 EmployeeException，
+        // 由全局异常处理器统一转成 Result.error，所以这里只处理成功的情况，
+        // loginInfo 不会再是 null，原来那个 if 判空已经没有必要了
         LoginInfo loginInfo = empService.login(emp);
-        if (loginInfo != null) {
-            return Result.success(loginInfo);
-        }
-        return Result.error("用户名或密码错误");
+        return Result.success(loginInfo);
 
     }
 
