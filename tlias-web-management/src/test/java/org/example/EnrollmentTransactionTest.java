@@ -72,18 +72,18 @@ class EnrollmentTransactionTest {
         assertState(0, 0);
         AtomicInteger updated = new AtomicInteger(-1);
         doAnswer(invocation -> { updated.set(jdbc.queryForObject("select enrolled_count from course where id = ?", Integer.class, courseId)); return 0; })
-                .when(enrollmentMapper).craetEnrollment(any());
+                .when(enrollmentMapper).createEnrollment(any());
         EnrollmentCreateDTO dto = new EnrollmentCreateDTO();
         dto.setCourseId(courseId);
         dto.setStudentId(studentId);
 
-        EnrollmentException exception = assertThrows(EnrollmentException.class, () -> service.creatEnrollment(dto));
+        EnrollmentException exception = assertThrows(EnrollmentException.class, () -> service.createEnrollment(dto));
         assertEquals("报名失败", exception.getMessage());
         assertEquals(1, updated.get());
         verify(courseMapper).increaseEnrolledCount(courseId);
-        verify(enrollmentMapper).craetEnrollment(any());
+        verify(enrollmentMapper).createEnrollment(any());
         assertState(0, 0);
-        System.out.println("报名: EnrollmentException; craetEnrollment returned 0; count 0 -> 0, records 0 -> 0, capacity 30 -> 30, status 1 -> 1");
+        System.out.println("报名: EnrollmentException; createEnrollment returned 0; count 0 -> 0, records 0 -> 0, capacity 30 -> 30, status 1 -> 1");
     }
 
     @Test

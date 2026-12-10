@@ -9,7 +9,7 @@ import java.util.List;
 
 
 @Mapper
-public interface Deptmapper {
+public interface DeptMapper {
     /**
      * 查询部门所有数据
      */
@@ -20,7 +20,7 @@ public interface Deptmapper {
     根据id删除部门数据
      */
     @Delete("delete from dept where id = #{id}")
-    void deletByid(Integer id);
+    void deleteById(Integer id);
 
     /*
     新增部门数据

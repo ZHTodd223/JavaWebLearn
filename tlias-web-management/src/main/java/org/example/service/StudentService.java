@@ -2,7 +2,7 @@ package org.example.service;
 
 import org.example.pojo.PageResult;
 import org.example.pojo.Student;
-import org.example.pojo.StudentQuerParam;
+import org.example.pojo.StudentQueryParam;
 
 import java.util.List;
 
@@ -11,7 +11,7 @@ public interface StudentService {
     /**
      * 分页查询学生信息
      */
-    PageResult list(StudentQuerParam studentQuerParam);
+    PageResult list(StudentQueryParam studentQuerParam);
 
     /**
      * 添加学生
@@ -21,7 +21,7 @@ public interface StudentService {
     /**
      * 根据id查询学生信息
      */
-    Student getInfoByid(Integer id);
+    Student getInfoById(Integer id);
 
     /**
      * 修改学生信息

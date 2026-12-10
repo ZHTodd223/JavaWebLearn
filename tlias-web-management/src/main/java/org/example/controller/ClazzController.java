@@ -26,9 +26,9 @@ public class ClazzController {
      * 分页查询班级数据
      */
     @GetMapping
-    public Result list(ClazzQueryParam clazzQuerParam) {
-        log.info("班级列表查询，参数：{}", clazzQuerParam);
-        PageResult<Clazz> clazzPageResult = clazzService.list(clazzQuerParam);
+    public Result list(ClazzQueryParam clazzQueryParam) {
+        log.info("班级列表查询，参数：{}", clazzQueryParam);
+        PageResult<Clazz> clazzPageResult = clazzService.list(clazzQueryParam);
         log.info("班级列表查询结果：{}", clazzPageResult);
         return Result.success(clazzPageResult);
     }

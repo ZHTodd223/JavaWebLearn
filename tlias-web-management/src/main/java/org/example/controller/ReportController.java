@@ -5,8 +5,8 @@ import org.example.pojo.ClazzStudentCount;
 import org.example.pojo.CourseCapacityVO;
 import org.example.pojo.CourseEnrollmentCountVO;
 import org.example.pojo.Result;
-import org.example.pojo.StudentDgreeQueryParam;
-import org.example.pojo.jobOption;
+import org.example.pojo.StudentDegreeQueryParam;
+import org.example.pojo.JobOption;
 import org.example.service.ReportService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,7 +31,7 @@ public class ReportController {
     @GetMapping("/empJobData")
     public Result emoJobData(){
         log.info("统计员工职位人数");
-        jobOption jobOption = reportService.getEmoJobData();
+        JobOption jobOption = reportService.getEmpJobData();
         return Result.success(jobOption);
     }
 
@@ -61,7 +61,7 @@ public class ReportController {
     @GetMapping("/studentDegreeData")
     public Result studentDegreeData(){
         log.info("统计学员学历");
-        List<StudentDgreeQueryParam> degreeList = reportService.getStudentDegreeData();
+        List<StudentDegreeQueryParam> degreeList = reportService.getStudentDegreeData();
         return Result.success(degreeList);
     }
 

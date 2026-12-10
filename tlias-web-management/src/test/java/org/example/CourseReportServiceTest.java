@@ -4,7 +4,7 @@ import org.example.exception.CourseException;
 import org.example.mapper.CourseMapper;
 import org.example.pojo.CourseCapacityVO;
 import org.example.pojo.CourseEnrollmentCountVO;
-import org.example.service.iml.ReportServiceImpl;
+import org.example.service.impl.ReportServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 

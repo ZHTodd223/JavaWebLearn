@@ -1,4 +1,4 @@
-package org.example.service.iml;
+package org.example.service.impl;
 
 import org.example.exception.CourseException;
 import org.example.mapper.CourseMapper;
@@ -7,8 +7,8 @@ import org.example.mapper.StudentMapper;
 import org.example.pojo.ClazzStudentCount;
 import org.example.pojo.CourseCapacityVO;
 import org.example.pojo.CourseEnrollmentCountVO;
-import org.example.pojo.StudentDgreeQueryParam;
-import org.example.pojo.jobOption;
+import org.example.pojo.StudentDegreeQueryParam;
+import org.example.pojo.JobOption;
 import org.example.service.ReportService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -24,18 +24,18 @@ public class ReportServiceImpl implements ReportService {
     @Autowired
     private EmpMapper empMapper;
     @Autowired
-    private StudentMapper StudentMapper;
+    private StudentMapper studentMapper;
     @Autowired
     private CourseMapper courseMapper;
 
     @Override
-    public jobOption getEmoJobData() {
+    public JobOption getEmpJobData() {
         //1.调用mapper接口，获取统计数据
-        List<Map<String,Object>>List = empMapper.countEmpJobData();//map:pos=教研，主管，num=1
+        List<Map<String,Object>> rawList = empMapper.countEmpJobData();//map:pos=教研，主管，num=1
         //2.组装结果，并返回
-        List<Object> jobList = List.stream().map(dataMap -> dataMap.get("pos")).toList();
-        List<Object> dataList = List.stream().map(dataMap -> dataMap.get("num")).toList();
-        return new jobOption(jobList,dataList);
+        List<Object> jobList = rawList.stream().map(dataMap -> dataMap.get("pos")).toList();
+        List<Object> dataList = rawList.stream().map(dataMap -> dataMap.get("num")).toList();
+        return new JobOption(jobList, dataList);
     }
 
     @Override
@@ -45,7 +45,7 @@ public class ReportServiceImpl implements ReportService {
 
     @Override
     public ClazzStudentCount getStudentCountData() {
-        List<Map<String, Object>> list = StudentMapper.getStudentCountData();
+        List<Map<String, Object>> list = studentMapper.getStudentCountData();
         List<String> clazzList = list.stream().map(dataMap -> (String) dataMap.get("clazzName")).toList();
         List<Integer> dataList = list.stream().map(dataMap -> {
             Object count = dataMap.get("studentCount");
@@ -55,13 +55,13 @@ public class ReportServiceImpl implements ReportService {
     }
 
     @Override
-    public List<StudentDgreeQueryParam> getStudentDegreeData() {
-        List<Map<String, Object>> list = StudentMapper.countStudentDegreeData();
+    public List<StudentDegreeQueryParam> getStudentDegreeData() {
+        List<Map<String, Object>> list = studentMapper.countStudentDegreeData();
         return list.stream().map(dataMap -> {
             String name = (String) dataMap.get("name");
             Object valueObj = dataMap.get("value");
             Integer value = valueObj != null ? ((Number) valueObj).intValue() : 0;
-            return new StudentDgreeQueryParam(name, value);
+            return new StudentDegreeQueryParam(name, value);
         }).toList();
     }
 

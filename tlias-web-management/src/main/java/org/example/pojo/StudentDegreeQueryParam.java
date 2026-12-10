@@ -4,12 +4,10 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class jobOption {
-    private List jobList;//职位列表
-    private List dataList;//数据列表
+public class StudentDegreeQueryParam {
+    private String name;
+    private Integer value;
 }

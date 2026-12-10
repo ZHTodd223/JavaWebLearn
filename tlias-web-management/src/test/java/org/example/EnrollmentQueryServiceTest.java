@@ -9,7 +9,7 @@ import org.example.pojo.Course;
 import org.example.pojo.CourseStudentVO;
 import org.example.pojo.Student;
 import org.example.pojo.StudentCourseVO;
-import org.example.service.iml.EnrollmentQueryServiceImpl;
+import org.example.service.impl.EnrollmentQueryServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -52,7 +52,7 @@ class EnrollmentQueryServiceTest {
         assertThrows(StudentException.class, () -> service.listCoursesByStudent(999));
         verify(enrollmentMapper, never()).listCoursesByStudentId(anyInt());
 
-        when(studentMapper.getInfoByid(7)).thenReturn(new Student());
+        when(studentMapper.getInfoById(7)).thenReturn(new Student());
         StudentCourseVO courseVO = new StudentCourseVO();
         courseVO.setCourseId(101L);
         when(enrollmentMapper.listCoursesByStudentId(7)).thenReturn(List.of(courseVO));

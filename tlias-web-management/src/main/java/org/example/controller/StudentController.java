@@ -4,7 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.pojo.PageResult;
 import org.example.pojo.Result;
 import org.example.pojo.Student;
-import org.example.pojo.StudentQuerParam;
+import org.example.pojo.StudentQueryParam;
 import org.example.service.EnrollmentQueryService;
 import org.example.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +25,7 @@ public class StudentController {
      * 分页查询学生信息
      */
     @GetMapping
-    public Result list(StudentQuerParam studentQuerParam){
+    public Result list(StudentQueryParam studentQuerParam){
         log.info("学生列表查询，参数：{}", studentQuerParam);
         PageResult pageResult = studentService.list(studentQuerParam);
         return Result.success(pageResult);
@@ -45,9 +45,9 @@ public class StudentController {
      * 根据id查询学生信息
      */
     @GetMapping("/{id}")
-    public Result getInfoByid(@PathVariable Integer id){
+    public Result getInfoById(@PathVariable Integer id){
         log.info("查询学生信息，参数：{}", id);
-        Student student = studentService.getInfoByid(id);
+        Student student = studentService.getInfoById(id);
         return Result.success(student);
     }
 

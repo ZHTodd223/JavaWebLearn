@@ -4,11 +4,7 @@ package org.example.mapper;
 import org.apache.ibatis.annotations.*;
 import org.example.pojo.CourseStudentVO;
 import org.example.pojo.Enrollment;
-import org.example.pojo.EnrollmentCreateDTO;
-import org.example.pojo.Result;
 import org.example.pojo.StudentCourseVO;
-import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.util.List;
 
@@ -20,7 +16,7 @@ public interface EnrollmentMapper {
      */
     @Options(useGeneratedKeys = true, keyProperty = "id")
     @Insert("insert into course_enrollment(course_id, student_id) VALUES (#{courseId},#{studentId})")
-    int craetEnrollment(Enrollment enrollment);
+    int createEnrollment(Enrollment enrollment);
 
     /**
      * 查询是否存在重复报名表

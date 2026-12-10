@@ -3,8 +3,8 @@ package org.example.service;
 import org.example.pojo.ClazzStudentCount;
 import org.example.pojo.CourseCapacityVO;
 import org.example.pojo.CourseEnrollmentCountVO;
-import org.example.pojo.StudentDgreeQueryParam;
-import org.example.pojo.jobOption;
+import org.example.pojo.StudentDegreeQueryParam;
+import org.example.pojo.JobOption;
 
 import java.util.List;
 import java.util.Map;
@@ -14,7 +14,7 @@ public interface ReportService {
     /**
      * 生成员工职位
      */
-    jobOption getEmoJobData();
+    JobOption getEmpJobData();
 
     /**
      * 统计员工性别人数
@@ -29,7 +29,7 @@ public interface ReportService {
     /**
      * 统计学员学历
      */
-    List<StudentDgreeQueryParam> getStudentDegreeData();
+    List<StudentDegreeQueryParam> getStudentDegreeData();
 
     /**
      * 统计各课程报名人数

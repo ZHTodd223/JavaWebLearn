@@ -45,7 +45,7 @@ public class EmpController {
      * 删除员工
      */
     @DeleteMapping
-    public Result delete(@RequestParam List<Integer> ids) { // Changed from @RequestParam to @RequestBody
+    public Result delete(@RequestParam List<Integer> ids) {
         log.info("删除员工，参数：{}", ids);
         empService.delete(ids);
         return Result.success();

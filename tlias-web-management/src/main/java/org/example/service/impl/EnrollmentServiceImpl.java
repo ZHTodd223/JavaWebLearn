@@ -1,7 +1,6 @@
-package org.example.service.iml;
+package org.example.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
-import org.example.exception.CourseException;
 import org.example.exception.EnrollmentException;
 import org.example.mapper.CourseMapper;
 import org.example.mapper.EnrollmentMapper;
@@ -9,7 +8,6 @@ import org.example.mapper.StudentMapper;
 import org.example.pojo.Course;
 import org.example.pojo.Enrollment;
 import org.example.pojo.EnrollmentCreateDTO;
-import org.example.pojo.Result;
 import org.example.service.EnrollmentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -29,17 +27,28 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public Long creatEnrollment(EnrollmentCreateDTO enrollmentCreateDTO) throws EnrollmentException {
+    public Long createEnrollment(EnrollmentCreateDTO enrollmentCreateDTO) throws EnrollmentException {
+        //0.参数校验：两个 ID 都是必填。
+        //   studentId 下面要用 Math.toIntExact 转成 Integer 查学员，所以先挡住空值和超出 int 范围的取值，
+        //   否则会抛空指针/算术异常，落到兜底处理器变成"程序出错啦~"
+        Long courseId = enrollmentCreateDTO.getCourseId();
+        Long studentId = enrollmentCreateDTO.getStudentId();
+        if (courseId == null || studentId == null) {
+            throw new EnrollmentException("课程ID和学员ID不能为空");
+        }
+        if (studentId < 1 || studentId > Integer.MAX_VALUE) {
+            throw new EnrollmentException("学员ID不合法");
+        }
+
         //业务判断
         //1,判断课程是否存在
-        Course course = courseMapper.getById(
-                enrollmentCreateDTO.getCourseId());
+        Course course = courseMapper.getById(courseId);
 
         if (course == null) {
             throw new EnrollmentException("报名课程不存在");
         }
-        //2.判断学学员是否存在
-        if (studentMapper.getInfoByid(Math.toIntExact(enrollmentCreateDTO.getStudentId()))==null){
+        //2.判断学员是否存在
+        if (studentMapper.getInfoById(Math.toIntExact(studentId))==null){
             throw  new EnrollmentException("学生不存在");
         }
         //3.判断课程是否开放报名
@@ -47,7 +56,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
             throw  new EnrollmentException("课程未开放");
         }
         //4.判断学员是否重复报名
-        if (enrollmentMapper.doesStudentCourseEnrollmentExist(enrollmentCreateDTO.getCourseId(), enrollmentCreateDTO.getStudentId())) {
+        if (enrollmentMapper.doesStudentCourseEnrollmentExist(courseId, studentId)) {
             throw  new EnrollmentException("重复报名");
         }
         //5.判断课程是否还有名额（比较已经报名人数和容量）
@@ -58,8 +67,8 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 
         //强转为Enrollment
         Enrollment enrollment = new Enrollment();
-        enrollment.setCourseId(enrollmentCreateDTO.getCourseId());
-        enrollment.setStudentId(enrollmentCreateDTO.getStudentId());
+        enrollment.setCourseId(courseId);
+        enrollment.setStudentId(studentId);
 
 
         //课程报名容量新加1
@@ -67,7 +76,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
             throw new EnrollmentException("课程已满或未开放报名");
         }
         //插入报名表
-        if (enrollmentMapper.craetEnrollment(enrollment) != 1
+        if (enrollmentMapper.createEnrollment(enrollment) != 1
                 || enrollment.getId() == null) {
             throw new EnrollmentException("报名失败");
         }

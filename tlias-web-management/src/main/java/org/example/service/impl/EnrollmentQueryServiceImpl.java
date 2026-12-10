@@ -1,4 +1,4 @@
-package org.example.service.iml;
+package org.example.service.impl;
 
 import org.example.exception.CourseException;
 import org.example.exception.StudentException;
@@ -36,7 +36,7 @@ public class EnrollmentQueryServiceImpl implements EnrollmentQueryService {
     @Override
     public List<StudentCourseVO> listCoursesByStudent(Integer studentId) {
         // 1. 校验学员是否存在
-        if (studentMapper.getInfoByid(studentId) == null) {
+        if (studentMapper.getInfoById(studentId) == null) {
             throw new StudentException("学员不存在");
         }
         // 2. 只做查询，不修改报名数据和课程数据；已停止报名的课程也会返回

@@ -5,7 +5,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 import org.example.pojo.Student;
-import org.example.pojo.StudentQuerParam;
+import org.example.pojo.StudentQueryParam;
 
 import java.util.List;
 import java.util.Map;
@@ -17,7 +17,7 @@ public interface StudentMapper {
      * @param studentQuerParam 查询参数
      * @return 学生列表
      */
-    List<Student> list(StudentQuerParam studentQuerParam);
+    List<Student> list(StudentQueryParam studentQuerParam);
 
     /**
      * 新增学生信息
@@ -33,7 +33,7 @@ public interface StudentMapper {
      * @return 学生信息
      */
     @Select("select * from student where id = #{id}")
-    Student getInfoByid(Integer id);
+    Student getInfoById(Integer id);
 
     /**
      * 删除学生信息
@@ -42,9 +42,10 @@ public interface StudentMapper {
 
     /**
      * 扣分
+     * @return 影响的行数，0 表示该学员不存在
      */
     @Update("update student set violation_score = violation_score + #{score}, violation_count=violation_count+1 where id = #{id}")
-    void violation(Integer id, Integer score);
+    int violation(Integer id, Integer score);
 
     /**
      * 查询每个班级学生数量

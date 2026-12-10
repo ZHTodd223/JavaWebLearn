@@ -5,7 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.anno.Log;
 import org.example.pojo.Dept;
 import org.example.pojo.Result;
-import org.example.service.Deptservice;
+import org.example.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -17,7 +17,7 @@ public class DeptController {
 
 
     @Autowired
-    private Deptservice deptservice;
+    private DeptService deptservice;
 
 
     /*
@@ -37,7 +37,7 @@ public class DeptController {
     @Log
     public Result delete(Integer id) {
         log.info("删除部门数据为：{}",id);
-        deptservice.deletByid(id);
+        deptservice.deleteById(id);
         return Result.success();
     }
 
@@ -55,7 +55,7 @@ public class DeptController {
     /*
     查询部门id
      */
-    @GetMapping("/{id}")  // 修改：添加路径参数
+    @GetMapping("/{id}")
     public Result getInfo(@PathVariable("id") Integer id) {
         log.info("根据id查询部门：{}",id);
         Dept dept= deptservice.getById(id);

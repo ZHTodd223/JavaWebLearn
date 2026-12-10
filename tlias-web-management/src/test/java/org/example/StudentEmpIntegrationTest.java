@@ -78,13 +78,13 @@ class StudentEmpIntegrationTest {
         courseId = jdbc.queryForObject("select id from course where name=?", Integer.class, marker);
         jdbc.update("insert into course_enrollment(course_id,student_id) values (?,?)", courseId, studentId);
         Long enrollmentId = jdbc.queryForObject("select id from course_enrollment where course_id=?", Long.class, courseId);
-        Student student = studentService.getInfoByid(studentId);
+        Student student = studentService.getInfoById(studentId);
         var created = student.getCreateTime();
         student.setName("after");
         student.setPhone(null);
         student.setCreateTime(null);
         studentService.update(student);
-        Student actual = studentService.getInfoByid(studentId);
+        Student actual = studentService.getInfoById(studentId);
         assertEquals(studentId, actual.getId());
         assertEquals(created, actual.getCreateTime());
         assertEquals("after", actual.getName());

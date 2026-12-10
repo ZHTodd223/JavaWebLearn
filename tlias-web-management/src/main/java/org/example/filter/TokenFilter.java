@@ -1,4 +1,4 @@
-package org.example.filtter;
+package org.example.filter;
 
 
 import io.jsonwebtoken.Claims;

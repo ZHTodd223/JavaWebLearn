@@ -4,7 +4,7 @@ import org.example.pojo.Dept;
 
 import java.util.List;
 
-public interface Deptservice {
+public interface DeptService {
     /*
     查询所有部门
      */
@@ -13,7 +13,7 @@ public interface Deptservice {
     /*
     根据id删除部门信息
      */
-    void deletByid(Integer id);
+    void deleteById(Integer id);
 
     /*
     新增部门

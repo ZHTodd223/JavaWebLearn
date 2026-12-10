@@ -3,12 +3,10 @@ package org.example.controller;
 
 import lombok.extern.slf4j.Slf4j;
 import org.example.exception.EnrollmentException;
-import org.example.pojo.Enrollment;
 import org.example.pojo.EnrollmentCreateDTO;
 import org.example.pojo.Result;
 import org.example.service.EnrollmentService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -25,7 +23,7 @@ public class EnrollmentController {
 //    后台管理员为指定学员报名课程
     @PostMapping
     public Result createEnrollment(@RequestBody EnrollmentCreateDTO enrollmentCreateDTO) throws EnrollmentException {
-            Long id = enrollmentService.creatEnrollment(enrollmentCreateDTO);
+            Long id = enrollmentService.createEnrollment(enrollmentCreateDTO);
 
             return Result.success(Map.of(
                     "id", id,

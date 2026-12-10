@@ -1,4 +1,4 @@
-package org.example.service.iml;
+package org.example.service.impl;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -41,11 +41,20 @@ public class EmpServiceImpl implements EmpService {
      */
     @Override
     public PageResult<Emp> list(EmpQueryParam empQueryParam) {
-        //设置分页参数
-        PageHelper.startPage(empQueryParam.getPage(),empQueryParam.getPageSize());
-        //查询员工数据
+        // 1.分页参数：EmpQueryParam 自带默认值，但查询串写成 page= 时绑定结果是 null，
+        //   这里统一兜底并限制上限，避免 pageSize=0 被 PageHelper 当成"不分页"把整表查出来
+        Integer page = empQueryParam.getPage() == null ? 1 : empQueryParam.getPage();
+        Integer pageSize = empQueryParam.getPageSize() == null ? 10 : empQueryParam.getPageSize();
+        if (page < 1 || pageSize < 1 || pageSize > 100) {
+            throw new EmployeeException("页码必须大于等于1，每页数量必须在1到100之间");
+        }
+        empQueryParam.setPage(page);
+        empQueryParam.setPageSize(pageSize);
+        //2.设置分页参数
+        PageHelper.startPage(page, pageSize);
+        //3.查询员工数据
         List<Emp> empList = empMapper.list(empQueryParam);
-        //封装成分页结果并返回
+        //4.封装成分页结果并返回
         PageInfo<Emp> p = new PageInfo<>(empList);
         return new PageResult<Emp>(p.getTotal(),p.getList());
     }
@@ -53,6 +62,17 @@ public class EmpServiceImpl implements EmpService {
     @Transactional(rollbackFor = Exception.class)
     @Override
     public void save(Emp emp) {
+        // 0. 必填校验：username 是表中唯一带 UNIQUE NOT NULL 的业务字段，
+        //    缺失或超长原本会变成 SQL 报错、前端只看到"程序出错啦~"，这里提前给出可读提示
+        String username = emp.getUsername() == null ? null : emp.getUsername().trim();
+        if (username == null || username.isEmpty() || username.length() > 100) {
+            throw new EmployeeException("用户名去除首尾空格后长度必须为1到100");
+        }
+        emp.setUsername(username);
+        if (emp.getName() != null && emp.getName().length() > 100) {
+            throw new EmployeeException("姓名不能超过100个字符");
+        }
+
         // 1. 密码处理：必须在 insert 之前
         String rawPassword = emp.getPassword();
         if (rawPassword == null || rawPassword.isBlank()) {
@@ -99,6 +119,16 @@ public class EmpServiceImpl implements EmpService {
     @Transactional(rollbackFor = Exception.class)
     @Override
     public void update(Emp emp) {
+        //0.校验：username 是唯一带 UNIQUE NOT NULL 的业务字段，传了就必须是 1~100 字符，
+        //  与 save() 保持一致；传 null 表示本次不修改用户名
+        if (emp.getUsername() != null) {
+            String username = emp.getUsername().trim();
+            if (username.isEmpty() || username.length() > 100) {
+                throw new EmployeeException("用户名去除首尾空格后长度必须为1到100");
+            }
+            emp.setUsername(username);
+        }
+
         //1.根据员工ID修改员工基本信息
         emp.setUpdateTime(LocalDateTime.now());
         if (empMapper.updateById(emp) == 0 && empMapper.getById(emp.getId()) == null) {
